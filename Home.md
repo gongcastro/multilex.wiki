@@ -1,5 +1,10 @@
 # multilex: Multilingual lexical assessment using online surveys
-Stablish reproducible workflows for assessing lexical development online using formR. This package extends the functionalities of formr (see formr repository) to ease the standardisation of online vocabulary checklists used by developmental psychologists. This package covers two functions: the creation of surveys from Excel/CSV/TSV files, and the retrieval and preprocessing of data. A key motivation for this package is that all of these actions can be performed from the same R session, increasing the reproducibility of the workflow.
+Stablish reproducible workflows for assessing lexical development online using **formr**. This package extends the functionalities of formr (see formr repository) to ease the standardisation of online vocabulary checklists used by developmental psychologists. This package covers two functions: the creation of surveys from Excel/CSV/TSV files, and the retrieval and preprocessing of data. A key motivation for this package is that all of these actions can be performed from the same R session, increasing the reproducibility of the workflow.
+
+![](https://github.com/gongcastro/multilex/blob/main/media/logo.png?raw=true=50x50)
+
+
+***
 
 ## Retrieve data
 * `ml_connect `authenticates both the Google and formr accounts. It takes google_email (the email address you use in your Google Drive account, where the Participants database is stored) and formr_email (email used in the administrator formr account that runs the questionnaire/s) as arguments. You will need to provide your Google credentials to allow it to access the Participants database in Google Drive. You will also be prompted to write the formr password in the console. Please do not write your password in any script you will save later.
@@ -10,6 +15,7 @@ Stablish reproducible workflows for assessing lexical development online using f
 * `ml_vocabulary `generates a data frame with the vocabulary of each participant (keeping longitudinal data from the same participant in different rows). Comprehensive and productive vocabulary sizes are computed as raw counts (vocab_count) and as proportions (vocab_prop, calculated from the total of items filled by the participant in the response vocab_n).
 * `ml_norms `generates a data frame with the estimated proportion of children that understand and/or produce some items for a selected age range and participant profiles. It takes participants, responses, norms_language (language to compute vocabulary norms for: "catalan" and/or "spanish"), norms_type (vocabulary type to compute norms for: "understands", "produces"), norms_age (age range of participants to compute norms for, as a numeric vector of length two (min-max)), norms_lp (language profile of participants to compute norms for: "Bilingual", Monolingual", "Other"), norms_sex (sex of participants to compute norms for: "Female", "Male", both included by default), and conf (confidence level of confidence intervals, defaults to 0.95) as arguments.
 
+***
 
 ## An example:
 

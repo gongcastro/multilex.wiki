@@ -5,7 +5,7 @@ By default, `ml_responses` retrieves all responses. This behaviour can be change
 * **all**: all responses are returned
 * **no**: participants with more than one response to the questionnaire (any version) are excluded from the output
 * **first**: only the first response from each participant is returned (including responses of participant that only responded once)
-* **first**: only the most recent response from each participant is returned (including responses of participant that only responded once)
+* **last**: only the most recent response from each participant is returned (including responses of participant that only responded once)
 * **only**: only responses from participants that filled the questionnaire more than once are returned.
 
 Setting `longitudinal = "only"` is especially useful to perform repeated measures analyses. For example:

@@ -1,6 +1,6 @@
 # multilex: Multilingual lexical assessment using online surveys
 
-![MultiLex logo.](https://drive.google.com/file/d/1oMTTrVsELq0pDAb-PUzgmw-cUzfYZxxc/view?usp=sharing)
+[[https://github.com/gongcastro/multilex/man/figures/logo.png|alt=MultiLex]]
 
 Stablish reproducible workflows for assessing lexical development online using **formr**. This package extends the functionalities of formr (see formr repository) to ease the standardisation of online vocabulary checklists used by developmental psychologists. This package covers two functions: the creation of surveys from Excel/CSV/TSV files, and the retrieval and preprocessing of data. A key motivation for this package is that all of these actions can be performed from the same R session, increasing the reproducibility of the workflow.
 

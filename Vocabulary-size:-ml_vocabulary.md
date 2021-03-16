@@ -44,17 +44,25 @@ ml_vocabulary()
  9 bilexi~     1  37.5 produ~              277               106               171              190             87
 10 bilexi~     1  37.5 under~             1247               618               629              679            565
 # ... with 1,298 more rows
+```
 
-ml_vocabulary() %>% glimpse()
-Rows: 1,308
-Columns: 9
-$ id                       <chr> "bilexicon_022", "bilexicon_022", "bilexicon_026", "bilexicon_026", "bilexic...
-$ time                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1...
-$ age                      <dbl> 32.79023, 32.79023, 31.41568, 31.41568, 30.48680, 30.48680, 32.96499, 32.964...
-$ type                     <chr> "produces", "understands", "produces", "understands", "produces", "understan...
-$ vocab_count_total        <int> 1394, 1842, 424, 1218, 278, 1205, 525, 1207, 277, 1247, 563, 670, 71, 267, 1...
-$ vocab_count_dominance_l2 <int> 752, 1020, 184, 604, 162, 613, 22, 532, 106, 618, 252, 338, 31, 134, 5, 106,...
-$ vocab_count_dominance_l1 <int> 642, 822, 240, 614, 116, 592, 503, 675, 171, 629, 311, 332, 40, 133, 6, 261,...
-$ vocab_count_conceptual   <int> 438, 553, 332, 673, 190, 665, 502, 693, 190, 679, 341, 361, 58, 172, 9, 265,...
-$ vocab_count_te           <int> 264, 378, 92, 542, 88, 537, 21, 511, 87, 565, 219, 306, 13, 93, 2, 101, 0, 9...
+This is what the output looks like when `scale = "prop"`:
+
+```
+ml_vocabulary(scale = "prop")
+
+# A tibble: 1,308 x 9
+   id       time   age type    vocab_prop_total vocab_prop_domin~ vocab_prop_domin~ vocab_prop_conc~ vocab_prop_te
+   <chr>   <dbl> <dbl> <chr>              <dbl>             <dbl>             <dbl>            <dbl>         <dbl>
+ 1 bilexi~     1  32.8 produc~            0.446            0.478              0.414            0.552        0.333 
+ 2 bilexi~     1  32.8 unders~            0.590            0.649              0.530            0.697        0.477 
+ 3 bilexi~     1  31.4 produc~            0.271            0.234              0.309            0.419        0.116 
+ 4 bilexi~     1  31.4 unders~            0.780            0.768              0.791            0.849        0.683 
+ 5 bilexi~     1  30.5 produc~            0.178            0.206              0.149            0.240        0.111 
+ 6 bilexi~     1  30.5 unders~            0.771            0.780              0.763            0.839        0.677 
+ 7 bilexi~     1  33.0 produc~            0.336            0.0280             0.648            0.633        0.0265
+ 8 bilexi~     1  33.0 unders~            0.773            0.677              0.870            0.874        0.644 
+ 9 bilexi~     1  37.5 produc~            0.177            0.135              0.220            0.240        0.110 
+10 bilexi~     1  37.5 unders~            0.798            0.786              0.811            0.856        0.712 
+# ... with 1,298 more rows
 ```

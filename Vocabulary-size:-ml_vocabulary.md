@@ -93,3 +93,68 @@ This data frame follows a similar structure to the one returned by `ml_vocabular
 * `vocab_prop_dominance_l2`: proportion of items the child was reported to know in their non-dominant language (e.g., Spanish words for a child whose language of most exposure is Catalan)
 * `vocab_prop_conceptual`: proportion of concepts the child know at least one item for (regadless of the language the item belongs to).
 * `vocab_prop_te`: proportion of translation equivalents the child knows (how many concepts the child know one item in each language for).
+
+We can also ask for vocabulary sizes expressed in both scales (counts *and* proportions):
+
+```
+ml_vocabulary(scale = c("count", "prop"))
+
+# A tibble: 1,308 x 14
+   id     time   age type  vocab_count_tot~ vocab_count_dom~ vocab_count_dom~ vocab_count_con~ vocab_count_te
+   <chr> <dbl> <dbl> <chr>            <int>            <int>            <int>            <int>          <int>
+ 1 bile~     1  32.8 prod~             1394              752              642              438            264
+ 2 bile~     1  32.8 unde~             1842             1020              822              553            378
+ 3 bile~     1  31.4 prod~              424              184              240              332             92
+ 4 bile~     1  31.4 unde~             1218              604              614              673            542
+ 5 bile~     1  30.5 prod~              278              162              116              190             88
+ 6 bile~     1  30.5 unde~             1205              613              592              665            537
+ 7 bile~     1  33.0 prod~              525               22              503              502             21
+ 8 bile~     1  33.0 unde~             1207              532              675              693            511
+ 9 bile~     1  37.5 prod~              277              106              171              190             87
+10 bile~     1  37.5 unde~             1247              618              629              679            565
+# ... with 1,298 more rows, and 5 more variables: vocab_prop_total <dbl>, vocab_prop_dominance_l2 <dbl>,
+#   vocab_prop_dominance_l1 <dbl>, vocab_prop_conceptual <dbl>, vocab_prop_te <dbl>
+```
+
+## Conditional vocabulary size: the `by` argument
+
+We can also compute vocabulary sizes conditional to some variables at the item or participant level, such as semantic/functional category (`category`), cognate status (`cognate`) or language profile (`lp`), using the argument `by`. Just take a look the variables included i nthe data frames returned by `ml_participants()` or in the `pool` of items. You can use this argument as:
+
+```
+ml_vocabulary(by = "category")
+# A tibble: 29,688 x 10
+   id     time   age type  category vocab_count_tot~ vocab_count_dom~ vocab_count_dom~ vocab_count_con~
+   <chr> <dbl> <dbl> <chr> <chr>               <int>            <int>            <int>            <int>
+ 1 bile~     1  32.8 prod~ Action ~              240              118              122               78
+ 2 bile~     1  32.8 prod~ Adventu~                6                2                4                2
+ 3 bile~     1  32.8 prod~ Adverbs                30               16               14               10
+ 4 bile~     1  32.8 prod~ Animals                84               44               40               28
+ 5 bile~     1  32.8 prod~ Auxilia~                2                0                2                1
+ 6 bile~     1  32.8 prod~ Body pa~               84               44               40               23
+ 7 bile~     1  32.8 prod~ Clothes                70               38               32               20
+ 8 bile~     1  32.8 prod~ Colour                 20               10               10                5
+ 9 bile~     1  32.8 prod~ Connect~               12                6                6                4
+10 bile~     1  32.8 prod~ Descrip~               72               36               36               26
+# ... with 29,678 more rows, and 1 more variable: vocab_count_te <int>
+```
+
+This data frame follows a similar structure as the ones above, but preserves a column for the variable `category`, which indexes that functiona/semantic category the items belongs to. The value of this argument is passed to dplyr's `group_by` under the hood. As with `group_by`, you can compute vocabulary sizes for combinations of variables:
+
+```
+ml_vocabulary(by = c("category", "lp"))
+
+# A tibble: 23,750 x 11
+   id     time   age type  category lp    vocab_count_tot~ vocab_count_dom~ vocab_count_dom~ vocab_count_con~
+   <chr> <dbl> <dbl> <chr> <chr>    <chr>            <int>            <int>            <int>            <int>
+ 1 bile~     1  32.8 prod~ Action ~ Mono~              240              118              122               78
+ 2 bile~     1  32.8 prod~ Adventu~ Mono~                6                2                4                2
+ 3 bile~     1  32.8 prod~ Adverbs  Mono~               30               16               14               10
+ 4 bile~     1  32.8 prod~ Animals  Mono~               84               44               40               28
+ 5 bile~     1  32.8 prod~ Auxilia~ Mono~                2                0                2                1
+ 6 bile~     1  32.8 prod~ Body pa~ Mono~               84               44               40               23
+ 7 bile~     1  32.8 prod~ Clothes  Mono~               70               38               32               20
+ 8 bile~     1  32.8 prod~ Colour   Mono~               20               10               10                5
+ 9 bile~     1  32.8 prod~ Connect~ Mono~               12                6                6                4
+10 bile~     1  32.8 prod~ Descrip~ Mono~               72               36               36               26
+# ... with 23,740 more rows, and 1 more variable: vocab_count_te <int>
+```

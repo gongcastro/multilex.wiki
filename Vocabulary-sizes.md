@@ -19,5 +19,5 @@ By default, four modalities of vocabulary size are computed:
 
 Vocabulary sizes are also computed in two types:
 
-* **Comprehension**: number of items the child understands.
-* *Production**: number of items the child says
+* **Comprehension**: number of items the child understands
+* **Production**: number of items the child says

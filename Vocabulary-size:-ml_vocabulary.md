@@ -10,7 +10,7 @@ ml_vocabulary(participants = p, responses = r)
 Vocabulary sizes are, by default, computed in two different scales:
 
 * **Counts** (default): sum of the total number of items the child was reported to know.
-* **Proportion**: proportion of the items the child was reported to known, from the total of items that were presented.
+* **Proportion**: proportion of the items the child was reported to known, from the total of items that were included in the questionnaire, and parents answered.
 
 By default, four modalities of vocabulary size are computed:
 

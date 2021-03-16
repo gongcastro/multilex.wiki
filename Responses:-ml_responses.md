@@ -1,3 +1,12 @@
+The function `ml_responses` function retrieves participants' responses to the questionnaire using the formr API, and joins the responses to participant- and item-level information. This function returns a tidy data frame in which each row is one participant's response to an individual item. By default, this function updates all data. You can avoid waiting for data to be updated by setting the argument `update = FALSE`, so that the last version of the data is retrieved (this will retrieve data as it was the last time `ml_responses` was ran with `update = TRUE`.
+
+```
+ml_responses()               # this will update data
+ml_responses(update = FALSE) # this will retrieve data from last update 
+```
+
+## Longitudinal responses
+
 Several participants have filled the questionnaire more than once. All questionnaire responses included in any dataset returned by any function in MultiLex have an associated `time` value. This variable indexes how many times that specific participant has filled the questionnaire (any version), including their last response. This allows to track each participant's responses across time and perform longitudinal analyses.
 
 By default, `ml_responses` retrieves all responses. This behaviour can be changed using the `longitudinal` argument. This argument takes one of the following character strings:

@@ -1,4 +1,4 @@
-The `ml_vocabulary` functions allows to extract vocabulary sizes for individual responses to any of the questionnaires:
+The `ml_vocabulary` function allows to extract vocabulary sizes for individual responses to any of the questionnaires:
 
 ```
 ml_connect()

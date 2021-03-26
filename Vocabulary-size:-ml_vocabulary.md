@@ -29,7 +29,7 @@ Vocabulary sizes are also computed in two types:
 
 This is what the default output looks like:
 
-```
+```r
 library(multilex)
 library(dplyr)
 
@@ -66,7 +66,7 @@ This data frame includes two rows per response: one for comprehensive vocabulary
 
 This is what the output looks like when `scale = "prop"`:
 
-```
+```r
 ml_vocabulary(scale = "prop")
 
 # A tibble: 1,308 x 9
@@ -99,7 +99,7 @@ This data frame follows a similar structure to the one returned by `ml_vocabular
 
 We can also ask for vocabulary sizes expressed in both scales (counts *and* proportions):
 
-```
+```r
 ml_vocabulary(scale = c("count", "prop"))
 
 # A tibble: 1,308 x 14
@@ -123,7 +123,7 @@ ml_vocabulary(scale = c("count", "prop"))
 
 We can also compute vocabulary sizes conditional to some variables at the item or participant level, such as semantic/functional category (`category`), cognate status (`cognate`) or language profile (`lp`), using the argument `by`. Just take a look the variables included i nthe data frames returned by `ml_participants()` or in the `pool` of items. You can use this argument as:
 
-```
+```r
 ml_vocabulary(by = "category")
 # A tibble: 29,688 x 10
    id     time   age type  category vocab_count_tot~ vocab_count_dom~ vocab_count_dom~ vocab_count_con~
@@ -143,7 +143,7 @@ ml_vocabulary(by = "category")
 
 This data frame follows a similar structure as the ones above, but preserves a column for the variable `category`, which indexes that functiona/semantic category the items belongs to. The value of this argument is passed to dplyr's `group_by` under the hood. As with `group_by`, you can compute vocabulary sizes for combinations of variables:
 
-```
+```r
 ml_vocabulary(by = c("category", "lp"))
 
 # A tibble: 23,750 x 11

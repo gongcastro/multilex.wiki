@@ -19,7 +19,7 @@ Stablish reproducible workflows for assessing lexical development online using *
 
 ## An example:
 
-```
+```r
 ml_connect(google_email = "user@email.com") # authenticate to Google and formr accounts
 
 p <- ml_participants() # retrieve participant data
@@ -31,8 +31,6 @@ responses <- ml_responses(participants = p,
             
 # launch shiny app              
 ml_app(participants = p, responses = r)
-
-
 
 # generate logs
 l <- ml_logs(responses = r,

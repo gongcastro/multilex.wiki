@@ -1,6 +1,6 @@
 The `ml_vocabulary` function allows to extract vocabulary sizes for individual responses to any of the questionnaires:
 
-```
+```r
 ml_connect()
 p <- ml_participants()
 r <- ml_responses()

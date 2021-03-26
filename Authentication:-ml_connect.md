@@ -1,6 +1,6 @@
 To retrieve the necessary data, you need to provide Google and formr credentials. These credentials are used by the `googlesheets4::gs4_auth` and `formr::formr_connect` to access the data we require. These credentials are never stored, and are only used during you R session. You can provide your credentials by running:
 
-```
+```r
 ml_connect("user@email.com")
 ```
 
